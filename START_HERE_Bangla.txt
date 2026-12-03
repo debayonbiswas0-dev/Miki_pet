@@ -1,0 +1,38 @@
+MIKI PET FULL PACKAGE
+=====================
+
+এই ZIP-এর মধ্যে আছে:
+1) Firmware/MIKI_DESK_PET_V6.ino  -> ESP8266-এর সম্পূর্ণ Arduino firmware
+2) AndroidApp/                    -> Native Android Studio app source
+3) AndroidApp/app/src/main/res/drawable-nodpi/miki_logo.png -> আপনার দেওয়া MIKI logo
+
+হার্ডওয়্যার সংযোগ:
+- OLED SDA -> D2
+- OLED SCL -> D1
+- OLED VCC -> 3.3V (আপনার OLED module-এর specification দেখুন)
+- OLED GND -> GND
+- Button -> D5 এবং GND (INPUT_PULLUP)
+- Active buzzer signal -> D6, GND -> GND
+  (বাজারের buzzer module অনুযায়ী VCC/polarity যাচাই করুন)
+
+Firmware upload:
+1) Arduino IDE-তে ESP8266 board package install করুন।
+2) Adafruit GFX Library এবং Adafruit SSD1306 install করুন।
+3) Firmware ফাইল খুলে YOUR_WIFI_NAME এবং YOUR_WIFI_PASSWORD বদলান।
+4) Board হিসেবে আপনার NodeMCU/ESP8266 board নির্বাচন করুন।
+5) Upload করুন; Serial Monitor 115200 baud-এ খুলে MIKI IP লিখে রাখুন।
+
+App:
+1) Android Studio-তে AndroidApp folder খুলুন।
+2) Gradle Sync সম্পন্ন করুন।
+3) Android phone-এ Run করুন অথবা Build > Build APK(s) থেকে APK বানান।
+4) ফোন ও ESP8266 একই Wi-Fi-তে রাখুন।
+5) App-এ Serial Monitor থেকে পাওয়া IP লিখে CONNECT চাপুন।
+
+গুরুত্বপূর্ণ:
+- এই প্যাকেজে Android Studio source project আছে; আগে থেকে build করা APK নেই।
+- Android APK বানাতে Android Studio ও Gradle dependencies download প্রয়োজন।
+- App-এ দেওয়া IP হলো ESP8266-এর local network IP।
+- ফোনের mobile data / Wi-Fi isolation থাকলে local connection কাজ নাও করতে পারে।
+- V6 firmware /status এবং /state endpoint-এ mood, auto, sleep তথ্য দেয়, তাই app preview physical button-এর পরিবর্তনও sync করতে পারে।
+- Alarm-এর 1/2 hour অপশন হলো alarm session duration; এই সময় প্রতি 5 মিনিটে 15 সেকেন্ড buzzer বাজে।
